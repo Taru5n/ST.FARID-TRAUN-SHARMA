@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saint Farid Public School</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="theme-classic-blue" data-page="home">
+
+    <div class="theme-switcher glass-panel" id="theme-switcher-ui">
+        <p>Theme</p>
+        <div class="theme-buttons">
+            <button class="theme-btn" data-theme="theme-peach-navy" title="Peach & Navy"
+                style="background: linear-gradient(135deg, #ffbe98, #0f172a);"></button>
+            <button class="theme-btn active" data-theme="theme-classic-blue" title="Classic Blue"
+                style="background: linear-gradient(135deg, #0f4c81, #ffffff);"></button>
+            <button class="theme-btn" data-theme="theme-yellow-gray" title="Yellow & Gray"
+                style="background: linear-gradient(135deg, #f5df4d, #939597);"></button>
+            <button class="theme-btn" data-theme="theme-obsidian-black" title="Obsidian Black"
+                style="background: linear-gradient(135deg, #2b2b2b, #000000); border: 1px solid rgba(255,255,255,0.2);"></button>
+        </div>
+    </div>
+
+    <header class="glass-header">
+        <div class="container nav-container">
+            <h1 class="logo">Saint Farid <span>Public School</span></h1>
+            <nav id="main-nav">
+                <a href="#" data-target="view-home" class="nav-trigger">Home</a>
+                <a href="#" data-target="view-about" class="nav-trigger">About Us</a>
+                <button class="btn-primary btn-sm nav-trigger" data-target="view-dashboard">Student Portal</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section id="view-home" class="view-section active">
+            <!-- Full-Screen Interactive Space Video Background -->
+            <div class="hero-video-bg-container">
+                <!-- Replace 'src' with your custom After Effects 4K video showing Neptune to Sun -->
+                <!-- Currently using a high-quality space placeholder from Mixkit -->
+                <video id="hero-space-video" src="https://assets.mixkit.co/videos/preview/mixkit-galaxy-with-stars-and-nebula-in-space-32076-large.mp4" autoplay muted loop playsinline class="hero-space-video" style="filter: contrast(1.2) brightness(1.1);"></video>
+                <div class="video-overlay"></div>
+            </div>
+
+            <div class="container hero-grid" style="position: relative; z-index: 2;">
+                <div class="hero-text-area">
+                    <span class="glass-badge">Admissions Open 2024-2025</span>
+                    <h2 class="hero-title">Empowering the <br>Next Generation</h2>
+                    <p class="hero-subtitle">Experience a thriving, innovative educational environment where every
+                        student discovers their true potential!</p>
+                    <div class="hero-action-buttons">
+                        <button class="btn-primary">Enroll Today</button>
+                        <button class="btn-secondary" id="tour-btn">Take a Virtual Tour</button>
+                    </div>
+                </div>
+                <div class="hero-image-area">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&w=600&q=80"
+                        alt="Students studying" class="hero-img-main glass-img">
+                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&w=400&q=80"
+                        alt="Students reading" class="hero-img-sub glass-img">
+                </div>
+            </div>
+
+            <div class="container features-grid" style="margin-top: 5rem;">
+
+                <div class="glass-card feature-widget">
+                    <h3>Latest News</h3>
+                    <div class="news-item">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&w=100&q=80"
+                            class="news-thumb">
+                        <div>
+                            <h4>Science Fair Winners</h4>
+                            <p>Read about our students who placed 1st in state.</p>
+                        </div>
+                    </div>
+                    <div class="news-item">
+                        <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-4.0.3&w=100&q=80"
+                            class="news-thumb">
+                        <div>
+                            <h4>Basketball Regionals</h4>
+                            <p>Cheer on the Panthers this Friday night.</p>
+                        </div>
+                    </div>
+                    <button class="btn-secondary btn-full">All News ➔</button>
+                </div>
+
+                <div class="glass-card feature-widget">
+                    <h3>Upcoming Events</h3>
+                    <ul class="event-list">
+                        <li>
+                            <div class="event-date"><span>Aug</span> 15</div>
+                            <div class="event-details"><strong>Orientation Day</strong><br>Welcome to all new students!
+                            </div>
+                        </li>
+                        <li>
+                            <div class="event-date"><span>Sep</span> 02</div>
+                            <div class="event-details"><strong>Parent-Teacher Meet</strong><br>Fall semester check-in.
+                            </div>
+                        </li>
+                        <li>
+                            <div class="event-date"><span>Sep</span> 10</div>
+                            <div class="event-details"><strong>Annual Sports Meet</strong><br>Main athletics complex.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="glass-card feature-widget portal-widget">
+                    <h3>Student Portal</h3>
+                    <p style="margin-bottom:1rem; font-size:1rem; opacity:0.9;">Log in to check your stats and flex your
+                        grades.</p>
+                    <form id="login-form">
+                        <select id="studentClass" required class="form-input">
+                            <option value="">Select your grade...</option>
+                            <option value="Nursery">Nursery</option>
+                            <option value="LKG">LKG</option>
+                            <option value="UKG">UKG</option>
+                            <option value="1st Grade">1st Grade</option>
+                            <option value="2nd Grade">2nd Grade</option>
+                            <option value="3rd Grade">3rd Grade</option>
+                            <option value="4th Grade">4th Grade</option>
+                            <option value="5th Grade">5th Grade</option>
+                            <option value="6th Grade">6th Grade</option>
+                            <option value="7th Grade">7th Grade</option>
+                            <option value="8th Grade">8th Grade</option>
+                            <option value="9th Grade">9th Grade</option>
+                            <option value="10th Grade">10th Grade</option>
+                            <option value="11th Grade">11th Grade</option>
+                            <option value="12th Grade">12th Grade</option>
+                        </select>
+                        <input type="text" id="studentName" placeholder="Who are you?" required class="form-input">
+                        <input type="text" id="parentName" placeholder="Who's paying the bills?" required
+                            class="form-input">
+                        <button type="submit" class="btn-primary btn-full" style="padding:1rem;">Enter the
+                            Matrix</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ALUMNI SECTION -->
+            <div class="container reveal" style="margin-top: 5rem;">
+                <h2 style="font-size: 4.5rem; text-align: center; margin-bottom: 2rem; font-family: 'Great Vibes', cursive; color: #8b0000; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">Our Alumni Our Pride</h2>
+                
+                <div class="alumni-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 3rem; padding-top: 4rem;">
+                    
+                    <!-- Alumni 1 -->
+                    <div style="text-align: center; background: rgba(250,250,250,0.85); box-shadow: 0 4px 15px rgba(0,0,0,0.1); padding: 2rem; position: relative;">
+                        <div class="alumni-profile" style="margin-top: -80px; margin-bottom: 1rem;">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&w=150&h=150&fit=crop" style="width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 4px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+                        </div>
+                        
+                        <!-- Marquee Overlay specifically for this alumni card to mimic the screenshot -->
+                        <div class="marquee-container" style="position: absolute; top: 70px; left: -50px; right: -50px; z-index: 10; padding: 0.6rem 0; overflow: hidden; white-space: nowrap; background: rgba(162, 226, 226, 0.95); box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                            <p style="display: inline-block; animation: marquee 20s linear infinite; font-size: 0.9rem; font-weight: 700; color: #005577; margin: 0;">
+                                <span style="margin-right: 2rem;">👧 No Charges for Single Girl Child From 8th Class Onwards 🧍‍♀️</span>
+                                <span style="margin-right: 2rem;">📚 List of Books has Been Updated</span>
+                                <span style="margin-right: 2rem;">🎒 Free Book Bank Facility Available</span>
+                                <span style="margin-right: 2rem;">🏫 50% admission Charge for the Women</span>
+                            </p>
+                        </div>
+
+                        <div class="alumni-info" style="text-align: justify; margin-top: 4rem;">
+                            <p style="font-size: 0.95rem; line-height: 1.7; color: #111; margin-bottom: 3rem;">
+                                <strong>AMRITA GARG</strong> With over a decade of dedicated experience in anchoring and reporting, I have successfully hosted programs for various esteemed news channels. Amidst my regular anchoring responsibilities, I recently embarked on an extensive journey, spanning from the serene landscapes of Nepal to diverse regions within India, to meticulously cover and analyze the intricacies of Lord Ram's historic 25-day visit. This immersive coverage culminated with the monumental inauguration of the Ram Mandir in Ayodhya, a significant moment captured and delivered to audiences nationwide through News Nation Channel.
+                            </p>
+                        </div>
+                        <div style="position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); text-align: center; width: 100%;">
+                            <h4 style="font-size: 2.8rem; font-weight: 500; font-family: 'Great Vibes', cursive; color: #111; margin: 0;">Amrita Garg</h4>
+                            <p style="color: #8b0000; font-weight: 600; font-size: 1.1rem; margin-top: 0.2rem;">News anchor</p>
+                        </div>
+                    </div>
+
+                    <!-- Alumni 2 -->
+                    <div style="text-align: center; background: rgba(250,250,250,0.85); box-shadow: 0 4px 15px rgba(0,0,0,0.1); padding: 2rem; position: relative;">
+                        <div class="alumni-profile" style="margin-top: -80px; margin-bottom: 1rem;">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&w=150&h=150&fit=crop" style="width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 4px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+                        </div>
+                        
+                        <!-- Marquee Overlay for the second card continuation -->
+                        <div class="marquee-container" style="position: absolute; top: 70px; left: -50px; right: -50px; z-index: 10; padding: 0.6rem 0; overflow: hidden; white-space: nowrap; background: rgba(162, 226, 226, 0.95); box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                            <p style="display: inline-block; animation: marquee 20s linear infinite; font-size: 0.9rem; font-weight: 700; color: #005577; margin: 0; animation-delay: -10s;">
+                                <span style="margin-right: 2rem;">👧 No Charges for Single Girl Child From 8th Class Onwards 🧍‍♀️</span>
+                                <span style="margin-right: 2rem;">📚 List of Books has Been Updated</span>
+                                <span style="margin-right: 2rem;">🎒 Free Book Bank Facility Available</span>
+                                <span style="margin-right: 2rem;">🏫 50% admission Charge for the Women</span>
+                            </p>
+                        </div>
+
+                        <div class="alumni-info" style="text-align: justify; margin-top: 4rem;">
+                            <p style="font-size: 0.95rem; line-height: 1.7; color: #111; margin-bottom: 3rem;">
+                                I moved to Canada after doing my graduation in India and currently I am working as a Food Supervisor in a reputed company.
+                            </p>
+                        </div>
+                        <div style="position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); text-align: center; width: 100%;">
+                            <h4 style="font-size: 2.8rem; font-weight: 500; font-family: 'Great Vibes', cursive; color: #111; margin: 0;">Arun Sharma</h4>
+                            <p style="color: #8b0000; font-weight: 600; font-size: 1.1rem; margin-top: 0.2rem;">Food Supervisor</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOCIAL MEDIA POSTS -->
+            <div class="container reveal" style="margin-top: 8rem; margin-bottom: 5rem; text-align: center;">
+                <h2 style="font-size: 3.5rem; margin-bottom: 3rem; color: #8b0000; font-family: 'Outfit', sans-serif; font-weight: 600; text-shadow: 2px 2px 4px rgba(0,0,0,0.1);">Social Media Posts</h2>
+                <div class="social-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                    <div class="glass-card" style="height: 350px; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0.9; border-top: 4px solid #E1306C; background: rgba(255,255,255,0.2);">
+                        <span style="font-size: 4rem; margin-bottom: 1rem;">📷</span>
+                        <p style="font-weight: 600; font-size: 1.4rem;">Instagram Update</p>
+                        <p style="font-size: 1rem; margin-top: 0.5rem; opacity: 0.8;">Follow us @saintfaridschool</p>
+                    </div>
+                    <div class="glass-card" style="height: 350px; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0.9; border-top: 4px solid #1877F2; background: rgba(255,255,255,0.2);">
+                        <span style="font-size: 4rem; margin-bottom: 1rem;">📘</span>
+                        <p style="font-weight: 600; font-size: 1.4rem;">Facebook Post</p>
+                        <p style="font-size: 1rem; margin-top: 0.5rem; opacity: 0.8;">Like our page</p>
+                    </div>
+                    <div class="glass-card" style="height: 350px; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0.9; border-top: 4px solid #1DA1F2; background: rgba(255,255,255,0.2);">
+                        <span style="font-size: 4rem; margin-bottom: 1rem;">🐦</span>
+                        <p style="font-weight: 600; font-size: 1.4rem;">Twitter Feed</p>
+                        <p style="font-size: 1rem; margin-top: 0.5rem; opacity: 0.8;">#SaintFaridPride</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIRTUAL TOUR MODAL -->
+            <div id="tour-modal" class="tour-overlay">
+                <div class="glass-panel tour-panel">
+                    <button id="close-tour" class="tour-close-btn">&times;</button>
+                    <!-- Muted Local Video -->
+                    <video id="tour-video" width="100%"
+                        style="max-height: 80vh; border-radius: 16px; object-fit: contain;" controls muted>
+                        <source src="tour-video.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <!-- Trendy Background Music -->
+                    <audio id="tour-audio" src="https://assets.mixkit.co/music/preview/mixkit-sunland-610.mp3" loop
+                        preload="auto"></audio>
+                </div>
+            </div>
+
+            <!-- Asymmetrical Bento Video Grid -->
+            <div class="container reveal" style="margin-top: 5rem; text-align:center;">
+                <h3 style="font-size: 2.5rem; margin-bottom: 2rem;">Explore Our Video Galleries</h3>
+                <div class="bento-video-grid">
+                    
+                    <div class="bento-card span-2x2">
+                        <video class="glass-media" poster="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&w=1000&q=80" muted loop></video>
+                        <div class="play-overlay">
+                            <span class="play-icon">▶</span>
+                            <h4>Main Campus Tour</h4>
+                        </div>
+                    </div>
+
+                    <div class="bento-card">
+                        <video class="glass-media" poster="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?ixlib=rb-4.0.3&w=500&q=80" muted loop></video>
+                        <div class="play-overlay">
+                            <span class="play-icon mini">▶</span>
+                            <h4>Library Archives</h4>
+                        </div>
+                    </div>
+
+                    <div class="bento-card">
+                        <video class="glass-media" poster="https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&w=500&q=80" muted loop></video>
+                        <div class="play-overlay">
+                            <span class="play-icon mini">▶</span>
+                            <h4>Tech Labs</h4>
+                        </div>
+                    </div>
+
+                    <div class="bento-card span-2-wide">
+                        <video class="glass-media" poster="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&w=1000&q=80" muted loop></video>
+                        <div class="play-overlay">
+                            <span class="play-icon">▶</span>
+                            <h4>Student Life & Humanities</h4>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. DASHBOARD VIEW -->
+        <section id="view-dashboard" class="view-section hidden container">
+            <button class="btn-secondary back-btn nav-trigger" data-target="view-home">← Back to Base</button>
+            
+            <!-- MAGICAL ANIME BOOK OVERLAY -->
+            <div id="magic-book-overlay" class="glass-card text-center" style="position: relative; padding: 4rem; margin-top: 2rem; overflow: hidden; perspective: 1000px; border: 2px solid rgba(255, 51, 102, 0.4); box-shadow: 0 0 30px rgba(255, 51, 102, 0.2);">
+                
+                <!-- Anime Magic Circle Background -->
+                <div class="magic-circle"></div>
+                
+                <h2 style="font-size: 2.5rem; margin-bottom: 2rem; font-family: 'Courier New', Courier, monospace; text-transform: uppercase; letter-spacing: 5px; color: #ffbe98; position: relative; z-index: 2; text-shadow: 0 0 10px rgba(255,190,152,0.8);">Grimoire of Records</h2>
+                
+                <!-- Aesthetic Anime Book -->
+                <div class="anime-book-wrapper" id="anime-book-ui">
+                    <div class="anime-book-cover left-cover"></div>
+                    <div class="anime-book-spine"></div>
+                    <div class="anime-book-cover right-cover"></div>
+                    <div class="anime-book-symbol">封</div> <!-- "Seal" in Kanji -->
+                </div>
+                
+                <p style="margin-bottom: 2.5rem; font-size: 1.2rem; position: relative; z-index: 2; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.8);">This ancient tome is sealed. Chant the true name to awaken it.</p>
+                
+                <form id="unlock-book-form" style="max-width: 400px; margin: 0 auto; position: relative; z-index: 2;">
+                    <input type="password" id="book-passkey" class="form-input text-center" placeholder="Spell (Password)..." required style="font-size: 1.5rem; letter-spacing: 3px; background: rgba(0,0,0,0.6); border: 2px solid #ffbe98; color: #ffbe98; box-shadow: 0 0 15px rgba(255,190,152,0.3);">
+                    <button type="submit" class="btn-primary btn-full reveal-magic-btn" style="background: linear-gradient(135deg, #ff3366, #ff9933); color: white; text-shadow: 0 2px 5px rgba(0,0,0,0.5); box-shadow: 0 0 20px rgba(255,51,102,0.6); border: none; font-size: 1.2rem; padding: 1rem;">Awaken Grimoire 🔥</button>
+                </form>
+                <p id="unlock-error" style="color: #ff3366; margin-top: 1rem; display: none; font-weight: bold; font-size: 1.2rem; text-shadow: 0 0 5px rgba(255,51,102,0.8); position: relative; z-index: 2;">Chant invalid. The seal remains.</p>
+                
+                <!-- Floating Runes Container -->
+                <div id="floating-runes-container"></div>
+            </div>
+
+            <!-- ACTUAL DASHBOARD DATA (Hidden initially) -->
+            <div id="dashboard-content" class="hidden">
+                <div id="quote-container" class="glass-card text-center" style="margin-bottom: 2rem; background: rgba(0,0,0,0.2); border-radius: 20px; padding: 2rem; border-left: 5px solid #ffbe98;">
+                    <h3 style="font-size: 1.8rem; font-style: italic; font-weight: 400;" id="motivational-quote">"Loading inspiration..."</h3>
+                </div>
+
+                <div class="dashboard-header glass-card">
+                    <div class="student-info">
+                        <h2 id="display-student-name">Name</h2>
+                        <p>Class: <span id="display-class">...</span> | Guardian: <span id="display-parent">...</span></p>
+                    </div>
+                    <button class="btn-secondary nav-trigger" data-target="view-home">Log Out</button>
+                </div>
+                <div class="dashboard-grid">
+                <div class="glass-card growth-section" style="grid-column: span 2;">
+                    <h3>Academic Growth Stats</h3>
+                    <div class="chart-container">
+                        <div class="skill-bar"><span class="skill-name">Mathematics</span>
+                            <div class="bar-bg">
+                                <div class="bar-fill" style="width: 0%" data-target="95%"></div>
+                            </div><span class="skill-value">95%</span>
+                        </div>
+                        <div class="skill-bar"><span class="skill-name">Science</span>
+                            <div class="bar-bg">
+                                <div class="bar-fill" style="width: 0%" data-target="88%"></div>
+                            </div><span class="skill-value">88%</span>
+                        </div>
+                        <div class="skill-bar"><span class="skill-name">English Lit</span>
+                            <div class="bar-bg">
+                                <div class="bar-fill" style="width: 0%" data-target="92%"></div>
+                            </div><span class="skill-value">92%</span>
+                        </div>
+                        <div class="skill-bar"><span class="skill-name">History</span>
+                            <div class="bar-bg">
+                                <div class="bar-fill" style="width: 0%" data-target="85%"></div>
+                            </div><span class="skill-value">85%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card certificates-section sealed-vault" style="grid-column: span 2; position: relative; overflow: hidden; min-height: 500px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid rgba(255, 190, 152, 0.3);">
+                    <h3 style="position: absolute; top: 2rem; left: 2rem; margin:0; border: none; font-size: 1.8rem;">Vault of Achievements</h3>
+                    
+                    <!-- The Interactive Shape -->
+                    <div id="certificate-seal" class="mystic-seal" style="cursor: pointer; position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center;">
+                        <div style="position: relative;">
+                            <div class="seal-core" style="width: 150px; height: 150px; background: radial-gradient(circle, #ffbe98, #ff3366); border-radius: 50%; box-shadow: 0 0 40px #ff3366; animation: pulseSeal 2s infinite;"></div>
+                            <div class="seal-ring" style="position: absolute; top: -20px; left: -20px; right: -20px; bottom: -20px; border: 4px dashed #ffbe98; border-radius: 50%; animation: spinSeal 10s linear infinite;"></div>
+                            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 3rem; color: white;">💎</div>
+                        </div>
+                        <p style="margin-top: 3.5rem; font-weight: 800; letter-spacing: 3px; color: #ffbe98; text-shadow: 0 0 10px #ff3366; text-transform: uppercase;">Click to Break Seal</p>
+                    </div>
+
+                    <!-- Smoke Container -->
+                    <div id="smoke-container" style="position: absolute; inset: 0; pointer-events: none; z-index: 15; overflow: hidden;"></div>
+
+                    <!-- Certificates Viewer -->
+                    <div id="certificates-viewer" class="hidden" style="width: 100%; max-width: 500px; height: 350px; position: relative; z-index: 5;">
+                        <button id="cert-up-btn" class="cert-nav-btn" style="top: -20px;">▲</button>
+                        
+                        <div id="certificates-scroll-area" style="width: 100%; height: 100%; overflow-y: scroll; scroll-snap-type: y mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; padding: 20px 0;">
+                            
+                            <!-- Items -->
+                            <div class="cert-item">
+                                <div style="font-size: 5rem; margin-bottom: 1rem; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.5));">🧠</div>
+                                <h4 style="font-size: 2rem; color: #ffbe98; margin-bottom: 0.5rem; font-weight: 900;">Big Brain</h4>
+                                <p style="font-size: 1.2rem; opacity: 0.9;">Science Fair Champ</p>
+                            </div>
+                            
+                            <div class="cert-item">
+                                <div style="font-size: 5rem; margin-bottom: 1rem; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.5));">🔥</div>
+                                <h4 style="font-size: 2rem; color: #ffbe98; margin-bottom: 0.5rem; font-weight: 900;">On Fire</h4>
+                                <p style="font-size: 1.2rem; opacity: 0.9;">Straight A's Row (No Cap)</p>
+                            </div>
+                            
+                            <div class="cert-item">
+                                <div style="font-size: 5rem; margin-bottom: 1rem; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.5));">💯</div>
+                                <h4 style="font-size: 2rem; color: #ffbe98; margin-bottom: 0.5rem; font-weight: 900;">Perfect Score</h4>
+                                <p style="font-size: 1.2rem; opacity: 0.9;">Never Missed a Class</p>
+                            </div>
+
+                            <div class="cert-item">
+                                <div style="font-size: 5rem; margin-bottom: 1rem; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.5));">🏆</div>
+                                <h4 style="font-size: 2rem; color: #ffbe98; margin-bottom: 0.5rem; font-weight: 900;">The G.O.A.T.</h4>
+                                <p style="font-size: 1.2rem; opacity: 0.9;">Varsity MVP</p>
+                            </div>
+                            
+                            <div class="cert-item">
+                                <div style="font-size: 5rem; margin-bottom: 1rem; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.5));">💻</div>
+                                <h4 style="font-size: 2rem; color: #ffbe98; margin-bottom: 0.5rem; font-weight: 900;">Code Wizard</h4>
+                                <p style="font-size: 1.2rem; opacity: 0.9;">Hackathon Champion</p>
+                            </div>
+
+                            <div class="cert-item">
+                                <div style="font-size: 5rem; margin-bottom: 1rem; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.5));">🌟</div>
+                                <h4 style="font-size: 2rem; color: #ffbe98; margin-bottom: 0.5rem; font-weight: 900;">Future Leader</h4>
+                                <p style="font-size: 1.2rem; opacity: 0.9;">Student Council President</p>
+                            </div>
+
+                            <div class="cert-item">
+                                <div style="font-size: 5rem; margin-bottom: 1rem; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.5));">🎨</div>
+                                <h4 style="font-size: 2rem; color: #ffbe98; margin-bottom: 0.5rem; font-weight: 900;">Creative Soul</h4>
+                                <p style="font-size: 1.2rem; opacity: 0.9;">Regional Art Exhibition 1st Place</p>
+                            </div>
+                            
+                        </div>
+
+                        <button id="cert-down-btn" class="cert-nav-btn" style="bottom: -20px;">▼</button>
+                    </div>
+
+                </div>
+            </div>
+            </div> <!-- End Dashboard Content -->
+        </section>
+
+        <!-- 3. ABOUT US VIEW -->
+        <section id="view-about" class="view-section hidden container">
+            <div class="page-header" style="margin-top:2rem;">
+                <h2>About Saint Farid Public School</h2>
+                <div class="glass-card" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; text-align: left; position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: 0; left: 0; width: 6px; height: 100%; background: var(--primary-btn);"></div>
+                    <p style="font-size: 1.25rem; line-height: 1.8; margin-bottom: 1rem;">
+                        <strong>St. Farid Public School</strong> stands as <span style="background: var(--primary-btn); -webkit-background-clip: text; color: transparent; font-weight: 800;">Mandi Gobindgarh’s first English medium institution</span>, affiliated with CBSE.
+                    </p>
+                    <p style="font-size: 1.25rem; line-height: 1.8; margin-bottom: 1rem;">
+                        Since its inception in <span style="background: var(--primary-btn); -webkit-background-clip: text; color: transparent; font-weight: 800; font-size: 1.4rem;">1976</span>, our legacy has been one of relentless determination.
+                    </p>
+                    <p style="font-size: 1.25rem; line-height: 1.8;">
+                        As we navigate the journey towards success, our commitment to <span style="background: var(--primary-btn); -webkit-background-clip: text; color: transparent; font-weight: 800;">academic excellence, character development, and holistic growth</span> has remained unwavering.
+                    </p>
+                </div>
+            </div>
+            <div class="grid-cards" style="grid-template-columns: 1fr 1fr 1fr;">
+                <div class="glass-card card-unit">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&w=400&q=80"
+                        style="width:100%; border-radius:12px; margin-bottom:1rem;">
+                    <h3>Our Mission</h3>
+                    <p>To provide an innovative, rigorous, and compassionate learning environment.</p>
+                </div>
+                <div class="glass-card card-unit">
+                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&w=400&q=80"
+                        style="width:100%; border-radius:12px; margin-bottom:1rem;">
+                    <h3>Our Vision</h3>
+                    <p>Preparing the leaders of tomorrow to face global challenges with integrity.</p>
+                </div>
+                <div class="glass-card card-unit">
+                    <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?ixlib=rb-4.0.3&w=400&q=80"
+                        style="width:100%; border-radius:12px; margin-bottom:1rem;">
+                    <h3>Diversity</h3>
+                    <p>We celebrate all cultures, backgrounds, and global talents. Everyone brings something to the
+                        table.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="glass-footer">
+        <p>&copy; 2024 Saint Farid Public School. All rights reserved.</p>
+    </footer>
+
+    <!-- Welcome Pop-up Modal -->
+    <div id="welcome-modal" class="welcome-overlay">
+        <div class="glass-panel welcome-content text-center">
+            <span class="welcome-icon">👋</span>
+            <h2 class="welcome-title">Welcome to Saint Farid Public School!</h2>
+            <p class="welcome-message">We are thrilled to welcome all students and parents. Explore our campus, check your stats in the Student Portal, and let's have a great year together!</p>
+            <button id="close-welcome-btn" class="btn-primary" style="padding: 1rem 3rem; font-size: 1.2rem;">Enter Website</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
