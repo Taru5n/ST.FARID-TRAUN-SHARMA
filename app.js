@@ -2,6 +2,54 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const body = document.body;
 
+    const studentData = {
+        "tarun": {
+            name: "Tarun Sharma",
+            subjects: {
+                "Math": 95,
+                "English": 92,
+                "Computer": 98,
+                "Physics": 94,
+                "Chemistry": 93
+            },
+            certificates: [
+                { icon: "🔬", title: "Science Wizard", subtitle: "National Science Olympiad Certificate" },
+                { icon: "💻", title: "Code Wizard", subtitle: "Inter-School Coding Competition Winner" }
+            ],
+            password: "tarun"
+        },
+        "ayaan": {
+            name: "Ayaan",
+            subjects: {
+                "Math": 96,
+                "English": 91,
+                "Computer": 97,
+                "Physics": 95,
+                "Chemistry": 94
+            },
+            certificates: [
+                { icon: "📐", title: "Math Genius", subtitle: "Mathematics Excellence Award" },
+                { icon: "🧠", title: "Quiz Master", subtitle: "State Level Quiz Competition Runner-up" }
+            ],
+            password: "ayaan"
+        },
+        "nishika": {
+            name: "Nishika",
+            subjects: {
+                "Math": 94,
+                "English": 93,
+                "Computer": 96,
+                "Physics": 92,
+                "Chemistry": 95
+            },
+            certificates: [
+                { icon: "🌟", title: "Best Student", subtitle: "Best Student Award" },
+                { icon: "🗣️", title: "Debate Pro", subtitle: "National Level Debate Competition Winner" }
+            ],
+            password: "nishika"
+        }
+    };
+
     // Theme Switcher Logic
     const themeButtons = document.querySelectorAll(".theme-btn");
     themeButtons.forEach(btn => {
@@ -132,8 +180,45 @@ document.addEventListener("DOMContentLoaded", () => {
     if (unlockForm) {
         unlockForm.addEventListener("submit", (e) => {
             e.preventDefault();
-            if (passkeyInput.value.toLowerCase() === "tarun") {
+            const inputKey = passkeyInput.value.toLowerCase().trim();
+            const matchedStudent = Object.values(studentData).find(s => s.password === inputKey);
+
+            if (matchedStudent) {
                 unlockError.style.display = "none";
+                
+                // Update the student name on the dashboard
+                const nameEl = document.getElementById("display-student-name");
+                if (nameEl) nameEl.textContent = matchedStudent.name;
+
+                // Update Stats
+                const chartContainer = document.querySelector(".chart-container");
+                if (chartContainer) {
+                    chartContainer.innerHTML = "";
+                    for (const [subject, score] of Object.entries(matchedStudent.subjects)) {
+                        chartContainer.innerHTML += `
+                            <div class="skill-bar"><span class="skill-name">${subject}</span>
+                                <div class="bar-bg">
+                                    <div class="bar-fill" style="width: 0%" data-target="${score}%"></div>
+                                </div><span class="skill-value">${score}%</span>
+                            </div>
+                        `;
+                    }
+                }
+
+                // Update Certificates
+                const certArea = document.getElementById("certificates-scroll-area");
+                if (certArea) {
+                    certArea.innerHTML = "";
+                    matchedStudent.certificates.forEach(cert => {
+                        certArea.innerHTML += `
+                            <div class="cert-item">
+                                <div style="font-size: 5rem; margin-bottom: 1rem; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.5));">${cert.icon}</div>
+                                <h4 style="font-size: 2rem; color: #ffbe98; margin-bottom: 0.5rem; font-weight: 900;">${cert.title}</h4>
+                                <p style="font-size: 1.2rem; opacity: 0.9;">${cert.subtitle}</p>
+                            </div>
+                        `;
+                    });
+                }
                 
                 // Play programmatic sound effects (Web Audio API)
                 const AudioContext = window.AudioContext || window.webkitAudioContext;
